@@ -1,0 +1,44 @@
+.logo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: logo-overlay-fadein 0.25s ease forwards;
+}
+
+@keyframes logo-overlay-fadein {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.logo-overlay__video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  /* Dark backdrop behind letterboxed / pillarboxed video */
+  background-color: var(--bg-primary);
+}
+
+.logo-overlay--fading {
+  animation: logo-overlay-fadeout 0.4s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes logo-overlay-fadeout {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-overlay,
+  .logo-overlay--fading {
+    animation: none;
+  }
+}

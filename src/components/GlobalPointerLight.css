@@ -1,0 +1,37 @@
+.global-pointer-light {
+  --pointer-light-x: 50vw;
+  --pointer-light-y: 50vh;
+  position: fixed;
+  z-index: 90;
+  top: 0;
+  left: 0;
+  width: min(34rem, 90vw);
+  aspect-ratio: 1;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(
+      calc(var(--pointer-light-x) - 50%),
+      calc(var(--pointer-light-y) - 50%),
+      0
+    );
+  background: radial-gradient(
+    circle,
+    rgba(232, 213, 168, 0.065) 0%,
+    rgba(216, 184, 117, 0.03) 30%,
+    rgba(216, 184, 117, 0.01) 54%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 450ms ease;
+  will-change: transform;
+}
+
+.global-pointer-light[data-enabled='true'][data-visible='true'] {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .global-pointer-light {
+    display: none;
+  }
+}

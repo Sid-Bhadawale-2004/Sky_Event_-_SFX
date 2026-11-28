@@ -1,0 +1,21 @@
+{
+  "hero/hero.mp4": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/hero/hero.mp4",
+  "hero/hero2.mp4": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/hero/hero2.mp4",
+  "about/about-intro.mp4": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/about/about-intro.mp4",
+  "about/about-pyro.mp4": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/about/about-pyro.mp4",
+  "about/about-pyro12.webm": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/about/about-pyro12.webm",
+  "about/about-pyro2.webm": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/about/about-pyro2.webm",
+  "about/about-specialities.mp4": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/about/about-specialities.mp4",
+  "about/about-team.mp4": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/about/about-team.mp4",
+  "sfx-machines/co2-jet.webm": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/sfx-machines/co2-jet.webm",
+  "sfx-machines/cold-pyro.webm": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/sfx-machines/cold-pyro.webm",
+  "sfx-machines/dry-ice.webm": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/sfx-machines/dry-ice.webm",
+  "sfx-machines/flower-blower.webm": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/sfx-machines/flower-blower.webm",
+  "effects/services/atmosphere.mp4": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/effects/services/atmosphere.mp4",
+  "effects/services/car-delivery.mp4": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/effects/services/car-delivery.mp4",
+  "effects/services/celebrations.mp4": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/effects/services/celebrations.mp4",
+  "effects/services/celebrations1.mp4": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/effects/services/celebrations1.mp4",
+  "effects/services/entries.mp4": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/effects/services/entries.mp4",
+  "effects/services/pyro.mp4": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/effects/services/pyro.mp4",
+  "effects/sky-logo-transition.mp4": "https://bwkgqbyxhqrneakaujav.supabase.co/storage/v1/object/public/event-videos/effects/sky-logo-transition.mp4"
+}

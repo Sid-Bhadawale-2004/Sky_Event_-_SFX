@@ -1,0 +1,159 @@
+{
+  "generatedAt": "2026-11-28T10:14:33.409Z",
+  "bucket": "event-videos",
+  "status": "failed_or_incomplete",
+  "files": [
+    {
+      "source": "public/videos/hero.mp4",
+      "destination": "hero/hero.mp4",
+      "sizeBytes": 12042954,
+      "sha256": "92fbec403ef6c7de0628f0d603b0d216c5534d5cd2e7ff70f6b3412bf1fde57c",
+      "status": "upload_failed",
+      "uploadAttempts": 1,
+      "uploadErrorDetails": [
+        {
+          "name": "StorageApiError",
+          "message": "mime type video/mp4 is not supported",
+          "code": "InvalidMimeType",
+          "statusCode": "415"
+        }
+      ],
+      "manualAction": "In Supabase Dashboard, open Storage > event-videos > bucket settings and add video/mp4 to Allowed MIME types. Retain existing types; also allow video/mp4 and video/webm for this migration."
+    },
+    {
+      "source": "public/videos/hero2.mp4",
+      "destination": "hero/hero2.mp4",
+      "sizeBytes": 12713121,
+      "sha256": "74a7a70bd616e320607ef2488bd7ccf17b5d337d46707149d0987d43c3da5b9b",
+      "status": "not_uploaded"
+    },
+    {
+      "source": "public/videos/about-intro.mp4",
+      "destination": "about/about-intro.mp4",
+      "sizeBytes": 12818764,
+      "sha256": "1901d398f8789ea9db084d3801d71b70975d9457e44a844621a2aba786095bf3",
+      "status": "not_uploaded"
+    },
+    {
+      "source": "public/videos/about-pyro.mp4",
+      "destination": "about/about-pyro.mp4",
+      "sizeBytes": 8044069,
+      "sha256": "8887668b04e1665511a9e34fe47aae2cad8bc3783d6ecb2f4fcdb2f0aa2f653a",
+      "status": "not_uploaded"
+    },
+    {
+      "source": "public/videos/about-pyro12.webm",
+      "destination": "about/about-pyro12.webm",
+      "sizeBytes": 6337838,
+      "sha256": "628455ce4c41a1ab8e242bfd787d24326a08556cab30add7c3098a802d5e361f",
+      "status": "not_uploaded"
+    },
+    {
+      "source": "public/videos/about-pyro2.webm",
+      "destination": "about/about-pyro2.webm",
+      "sizeBytes": 6658304,
+      "sha256": "a22c7a9ccb08b33543c3e99a5defe99a564994547138fb1c1ea14446d4e69652",
+      "status": "not_uploaded"
+    },
+    {
+      "source": "public/videos/about-specialities.mp4",
+      "destination": "about/about-specialities.mp4",
+      "sizeBytes": 12173954,
+      "sha256": "b59186ea8194bb9bc06d41197c7ac57e9ea3eb9ec3ea4a1b501560a09aa7d8d9",
+      "status": "not_uploaded"
+    },
+    {
+      "source": "public/videos/about-team.mp4",
+      "destination": "about/about-team.mp4",
+      "sizeBytes": 12120785,
+      "sha256": "6b139e965a5ac16ed91482454aae7f76fbc1bb58633d480985521b831b8967a7",
+      "status": "not_uploaded"
+    },
+    {
+      "source": "public/videos/sfx-machines/co2-jet.webm",
+      "destination": "sfx-machines/co2-jet.webm",
+      "sizeBytes": 4811168,
+      "sha256": "65063a999f980a05738ddef91b64f7c48ede363c39576fb534acb8bdfce447a0",
+      "status": "not_uploaded"
+    },
+    {
+      "source": "public/videos/sfx-machines/cold-pyro.webm",
+      "destination": "sfx-machines/cold-pyro.webm",
+      "sizeBytes": 6337838,
+      "sha256": "628455ce4c41a1ab8e242bfd787d24326a08556cab30add7c3098a802d5e361f",
+      "status": "not_uploaded"
+    },
+    {
+      "source": "public/videos/sfx-machines/dry-ice.webm",
+      "destination": "sfx-machines/dry-ice.webm",
+      "sizeBytes": 10685853,
+      "sha256": "484faadce792636586c3ddfa3215d5519e883e75ec3c26ef0809332c00a3af74",
+      "status": "not_uploaded"
+    },
+    {
+      "source": "public/videos/sfx-machines/flower-blower.webm",
+      "destination": "sfx-machines/flower-blower.webm",
+      "sizeBytes": 9823154,
+      "sha256": "459b1d4ced42fea934f752ca3210fe50b37802d0e4343efaed72204f8e5ca7a0",
+      "status": "not_uploaded"
+    },
+    {
+      "source": "public/videos/services/atmosphere.mp4",
+      "destination": "effects/services/atmosphere.mp4",
+      "sizeBytes": 9227493,
+      "sha256": "49c9714be80835b3674870dfe36422a49e25b9667c25914c9fde0feb5d83a121",
+      "status": "not_uploaded"
+    },
+    {
+      "source": "public/videos/services/car-delivery.mp4",
+      "destination": "effects/services/car-delivery.mp4",
+      "sizeBytes": 12135389,
+      "sha256": "1a542b9bd6bf17864493b418f43d01101f77457f684f2a7c4d2d908092bca333",
+      "status": "not_uploaded"
+    },
+    {
+      "source": "public/videos/services/celebrations.mp4",
+      "destination": "effects/services/celebrations.mp4",
+      "sizeBytes": 12713121,
+      "sha256": "74a7a70bd616e320607ef2488bd7ccf17b5d337d46707149d0987d43c3da5b9b",
+      "status": "not_uploaded"
+    },
+    {
+      "source": "public/videos/services/celebrations1.mp4",
+      "destination": "effects/services/celebrations1.mp4",
+      "sizeBytes": 12330264,
+      "sha256": "296cf2bf6bc81ce557150e137d866465f8b0e17757e1aa271cc2e47fc3432647",
+      "status": "not_uploaded"
+    },
+    {
+      "source": "public/videos/services/entries.mp4",
+      "destination": "effects/services/entries.mp4",
+      "sizeBytes": 12090652,
+      "sha256": "d51590268df1721bb3478f9b7915b54138d66902fb155b4f759dc4e0827756d0",
+      "status": "not_uploaded"
+    },
+    {
+      "source": "public/videos/services/pyro.mp4",
+      "destination": "effects/services/pyro.mp4",
+      "sizeBytes": 9170804,
+      "sha256": "68ceb4848fbd3e8e2ba43dba19dabe144495c434cc573789e8864305f798d9b5",
+      "status": "not_uploaded"
+    },
+    {
+      "source": "public/videos/sky-logo-transition.mp4",
+      "destination": "effects/sky-logo-transition.mp4",
+      "sizeBytes": 4295449,
+      "sha256": "23b48d4c14d3758f46caa0b13f752f767fe72fa7068d45cb4dd53db11eeb4a76",
+      "status": "not_uploaded"
+    }
+  ],
+  "error": "Upload failed after 1 attempt(s): StorageApiError: mime type video/mp4 is not supported [InvalidMimeType]. In Supabase Dashboard, open Storage > event-videos > bucket settings and add video/mp4 to Allowed MIME types. Retain existing types; also allow video/mp4 and video/webm for this migration.",
+  "errorDetails": [
+    {
+      "name": "Error",
+      "message": "Upload failed after 1 attempt(s): StorageApiError: mime type video/mp4 is not supported [InvalidMimeType]. In Supabase Dashboard, open Storage > event-videos > bucket settings and add video/mp4 to Allowed MIME types. Retain existing types; also allow video/mp4 and video/webm for this migration.",
+      "code": null,
+      "statusCode": null
+    }
+  ]
+}

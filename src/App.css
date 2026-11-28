@@ -1,0 +1,15 @@
+.app {
+  --bg-primary: #17191c;
+  --bg-elevated: #22252a;
+  --text-primary: #faf9f6;
+  --text-secondary: #c8c9cb;
+  --text-muted: #a6a9ae;
+  --accent-gold: #d8b875;
+  --accent-gold-light: #e8d5a8;
+  --accent-gold-subtle: rgba(216, 184, 117, 0.1);
+  --border-subtle: rgba(250, 249, 246, 0.15);
+  --border-gold: rgba(216, 184, 117, 0.28);
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
