@@ -4,7 +4,7 @@ import { useAuth } from '../context/useAuth'
 import './AdminPages.css'
 
 export default function AdminLogin() {
-  const { isConfigured, user, profile, loading, signIn } = useAuth()
+  const { isConfigured, user, profile, profileError, loading, signIn } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -19,11 +19,16 @@ export default function AdminLogin() {
     setErrorMessage('')
     setSubmitting(true)
 
-    const { error } = await signIn(email.trim(), password)
-    if (error) {
-      setErrorMessage(error.message || 'Unable to sign in.')
+    try {
+      const { error } = await signIn(email.trim(), password)
+      if (error) {
+        setErrorMessage(error.message || 'Unable to sign in.')
+      }
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : 'Unable to sign in.')
+    } finally {
+      setSubmitting(false)
     }
-    setSubmitting(false)
   }
 
   return (
@@ -45,7 +50,9 @@ export default function AdminLogin() {
 
         {user && !profile && !loading && (
           <div className="admin-alert" role="alert">
-            Your account does not have an active admin profile yet. Contact the Owner.
+            {profileError
+              ? `Unable to load your admin profile: ${profileError}`
+              : 'Your account does not have an active admin profile yet. Contact the Owner.'}
           </div>
         )}
 

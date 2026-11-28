@@ -5,6 +5,7 @@ import { AuthContext } from './useAuth'
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
   const [profile, setProfile] = useState(null)
+  const [profileError, setProfileError] = useState(null)
   const [loading, setLoading] = useState(isSupabaseConfigured)
 
   useEffect(() => {
@@ -13,51 +14,66 @@ export function AuthProvider({ children }) {
     }
 
     let isMounted = true
+    let profileRequest = 0
+    let activeUserId = null
 
-    const fetchProfile = async (userId) => {
+    const fetchProfile = async (userId, requestId) => {
       if (!userId) {
-        if (isMounted) setProfile(null)
+        if (isMounted && requestId === profileRequest) {
+          setProfile(null)
+          setProfileError(null)
+          setLoading(false)
+        }
         return
       }
 
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('id, full_name, role, created_at')
-        .eq('id', userId)
-        .maybeSingle()
-
-      if (!isMounted) return
-
-      if (error) {
-        setProfile(null)
-      } else {
-        setProfile(data)
-      }
-    }
-
-    const initializeAuth = async () => {
       try {
-        const {
-          data: { session: initialSession },
-        } = await supabase.auth.getSession()
+        const { data, error } = await supabase
+          .from('profiles')
+          .select('id, full_name, role, created_at')
+          .eq('id', userId)
+          .maybeSingle()
 
-        if (!isMounted) return
-        setSession(initialSession)
-        await fetchProfile(initialSession?.user?.id)
+        if (!isMounted || requestId !== profileRequest) return
+
+        if (error) {
+          setProfile(null)
+          setProfileError(error.message || 'Unable to load your admin profile.')
+        } else {
+          setProfile(data)
+          setProfileError(null)
+        }
+      } catch (error) {
+        if (!isMounted || requestId !== profileRequest) return
+        setProfile(null)
+        setProfileError(
+          error instanceof Error ? error.message : 'Unable to load your admin profile.'
+        )
       } finally {
-        if (isMounted) setLoading(false)
+        if (isMounted && requestId === profileRequest) setLoading(false)
       }
     }
-
-    initializeAuth()
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (_event, nextSession) => {
+    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       if (!isMounted) return
       setSession(nextSession)
-      await fetchProfile(nextSession?.user?.id)
-      if (isMounted) setLoading(false)
+
+      const userId = nextSession?.user?.id ?? null
+      if (activeUserId !== userId) {
+        activeUserId = userId
+        setProfile(null)
+      }
+
+      const requestId = ++profileRequest
+      setLoading(true)
+      setProfileError(null)
+
+      // Auth events are awaited by Supabase; defer database work until this callback returns.
+      setTimeout(() => {
+        if (isMounted) void fetchProfile(userId, requestId)
+      }, 0)
     })
 
     return () => {
@@ -89,6 +105,7 @@ export function AuthProvider({ children }) {
     user: session?.user ?? null,
     profile,
     role: profile?.role ?? null,
+    profileError,
     loading,
     signIn,
     signOut,
