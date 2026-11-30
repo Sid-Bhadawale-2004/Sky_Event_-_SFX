@@ -22,6 +22,11 @@ export default function LogoTransitionOverlay({ visible, fading, onEnd, onError 
   useEffect(() => {
     if (!visible) return
 
+    if (!VIDEO_SRC) {
+      onError()
+      return undefined
+    }
+
     const video = videoRef.current
     if (!video) return
 
@@ -80,17 +85,19 @@ export default function LogoTransitionOverlay({ visible, fading, onEnd, onError 
       aria-hidden="true"
       role="presentation"
     >
-      <video
-        ref={videoRef}
-        className="logo-overlay__video"
-        src={VIDEO_SRC}
-        muted
-        playsInline
-        preload="auto"
-        loop={false}
-        disablePictureInPicture
-        disableRemotePlayback
-      />
+      {VIDEO_SRC && (
+        <video
+          ref={videoRef}
+          className="logo-overlay__video"
+          src={VIDEO_SRC}
+          muted
+          playsInline
+          preload="auto"
+          loop={false}
+          disablePictureInPicture
+          disableRemotePlayback
+        />
+      )}
     </div>
   )
 }

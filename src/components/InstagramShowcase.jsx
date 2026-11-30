@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Film, RefreshCw, Volume2, VolumeX } from 'lucide-react'
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
+import { isPublicVideoPlaybackDisabled } from '../lib/videoAssets'
 import './InstagramShowcase.css'
 
 const INSTAGRAM_ACCOUNT_URL = 'https://www.instagram.com/_sky.events_/'
@@ -72,6 +73,7 @@ function ShowcaseVideoCard({ video, onUnmute, registerVideoRef }) {
 
   const orientation = video.orientation === 'landscape' ? 'landscape' : 'portrait'
   const categoryName = video.categories?.name || 'Event Production'
+  const playbackDisabled = isPublicVideoPlaybackDisabled(video.video_url)
 
   return (
     <article className="showcase__card">
@@ -86,13 +88,13 @@ function ShowcaseVideoCard({ video, onUnmute, registerVideoRef }) {
             <video
               ref={setVideoElement}
               className="showcase__video"
-              src={video.video_url}
+              src={playbackDisabled ? undefined : video.video_url}
               poster={video.thumbnail_url || undefined}
-              autoPlay
+              autoPlay={!playbackDisabled}
               muted
               loop
               playsInline
-              preload="metadata"
+              preload={playbackDisabled ? 'none' : 'metadata'}
               onLoadedMetadata={handleLoadedMetadata}
               onError={() => setHasFailed(true)}
             />
@@ -100,7 +102,14 @@ function ShowcaseVideoCard({ video, onUnmute, registerVideoRef }) {
               type="button"
               className="showcase__sound-btn"
               onClick={toggleMute}
-              aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+              aria-label={
+                playbackDisabled
+                  ? 'Video playback temporarily disabled'
+                  : isMuted
+                    ? 'Unmute video'
+                    : 'Mute video'
+              }
+              disabled={playbackDisabled}
             >
               {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
             </button>

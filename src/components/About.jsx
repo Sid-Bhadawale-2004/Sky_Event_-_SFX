@@ -28,6 +28,7 @@ const ABOUT_POSTER = '/images/about-background.png'
 const PYRO_HOVER_DELAY = 650
 const MACHINE_HOVER_DELAY = 550
 const MACHINE_CLOSE_DELAY = 320
+const PYRO_VIDEO_SRC = getVideoAssetUrl('about/about-pyro.mp4', '/videos/about-pyro.mp4')
 const SFX_MACHINES = [
   {
     label: 'COLD PYRO MACHINE',
@@ -105,7 +106,7 @@ function AboutVideoBackdrop({ src, pause = false }) {
     const video = videoRef.current
     if (!video) return undefined
 
-    if (!shouldPlay) {
+    if (!shouldPlay || !src) {
       video.pause()
       video.removeAttribute('src')
       video.load()
@@ -130,7 +131,7 @@ function AboutVideoBackdrop({ src, pause = false }) {
   return (
     <div className="about__scene" ref={sceneRef} aria-hidden="true">
       <img className="about__scene-poster" src={ABOUT_POSTER} alt="" />
-      {!videoFailed && (
+      {src && !videoFailed && (
         <video
           ref={videoRef}
           className="about__scene-video"
@@ -200,7 +201,7 @@ export default function About() {
   }, [])
 
   const openPyroExperience = useCallback(() => {
-    if (pyroOverlayOpenRef.current || machineOverlayOpenRef.current) return
+    if (!PYRO_VIDEO_SRC || pyroOverlayOpenRef.current || machineOverlayOpenRef.current) return
     clearTimeout(hoverTimerRef.current)
     hoverArmedRef.current = false
     pyroOverlayOpenRef.current = true
@@ -215,7 +216,12 @@ export default function About() {
   }, [])
 
   const handlePyroPointerEnter = (event) => {
-    if (prefersReducedMotion || event.pointerType !== 'mouse' || !hoverArmedRef.current) return
+    if (
+      !PYRO_VIDEO_SRC ||
+      prefersReducedMotion ||
+      event.pointerType !== 'mouse' ||
+      !hoverArmedRef.current
+    ) return
 
     hoverArmedRef.current = false
     hoverTimerRef.current = setTimeout(openPyroExperience, PYRO_HOVER_DELAY)
@@ -244,13 +250,15 @@ export default function About() {
   const openMachineShowcase = useCallback(() => {
     if (machineOverlayOpenRef.current || pyroOverlayOpenRef.current) return
 
+    const availableMachines = SFX_MACHINES.filter(
+      (machine) => machine.src && machine.src !== previousMachineRef.current
+    )
+    if (!availableMachines.length) return
+
     clearTimeout(machineHoverTimerRef.current)
     clearTimeout(machineCloseTimerRef.current)
     machineHoverArmedRef.current = false
     machineClosingRef.current = false
-    const availableMachines = SFX_MACHINES.filter(
-      (machine) => machine.src !== previousMachineRef.current
-    )
     const machine = availableMachines[Math.floor(Math.random() * availableMachines.length)]
     previousMachineRef.current = machine.src
     machineOverlayOpenRef.current = true
@@ -264,7 +272,12 @@ export default function About() {
   }, [])
 
   const handleMachinePointerEnter = (event) => {
-    if (prefersReducedMotion || event.pointerType !== 'mouse' || !machineHoverArmedRef.current) return
+    if (
+      !SFX_MACHINES.some((machine) => machine.src) ||
+      prefersReducedMotion ||
+      event.pointerType !== 'mouse' ||
+      !machineHoverArmedRef.current
+    ) return
 
     machineHoverArmedRef.current = false
     machineHoverTimerRef.current = window.setTimeout(openMachineShowcase, MACHINE_HOVER_DELAY)
@@ -684,7 +697,7 @@ export default function About() {
           <video
             ref={pyroOverlayVideoRef}
             className="about__pyro-overlay-video"
-            src={getVideoAssetUrl('about/about-pyro.mp4', '/videos/about-pyro.mp4')}
+            src={PYRO_VIDEO_SRC}
             // src="/videos/about-pyro.webm" 
             playsInline
             preload="auto"

@@ -112,7 +112,7 @@ export default function Services() {
           const shouldLoad = loadedIds.has(service.id)
           const hasFailed = failedIds.has(service.id)
 
-          if (!shouldLoad || hasFailed) {
+          if (!shouldLoad || hasFailed || !service.video) {
             return null
           }
 

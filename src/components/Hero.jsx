@@ -2,13 +2,15 @@ import { useState } from 'react'
 import { getVideoAssetUrl } from '../lib/videoAssets'
 import './Hero.css'
 
+const HERO_VIDEO_SRC = getVideoAssetUrl('hero/hero.mp4', '/videos/hero.mp4')
+
 export default function Hero() {
   const [videoAvailable, setVideoAvailable] = useState(true)
 
   return (
     <section id="home" className="hero" aria-label="Sky Events Hero">
       <div className="hero__media" aria-hidden="true">
-        {videoAvailable && (
+        {videoAvailable && HERO_VIDEO_SRC && (
           <video
             className="hero__video"
             autoPlay
@@ -19,7 +21,7 @@ export default function Hero() {
             onError={() => setVideoAvailable(false)}
           >
             <source
-              src={getVideoAssetUrl('hero/hero.mp4', '/videos/hero.mp4')}
+              src={HERO_VIDEO_SRC}
               type="video/mp4"
             />
           </video>
